@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom right, #ffb6c1, #ffe4e1);
+  color: #800020;
+  text-align: center;
+  padding: 40px 10px;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  background: #fff0f5;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.hidden { display: none; }
+
+/* New: image row for 2 images */
+.img-row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.img-row img {
+  width: 45%;
+  max-width: 200px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+  background: #ff69b4;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.1); }
+
+input {
+  padding: 6px;
+  font-size: 16px;
+  margin-top: 10px;
+  width: 80%;
+  max-width: 250px;
+}
+
+/* Trick button */
+#trickBtn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 40px;
+  padding: 0;
+  font-size: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* For very small screens */
+@media (max-width: 400px) {
+  #trickBtn { width: 40px; height: 40px; font-size: 15px; }
+  .img-row img { width: 100%; }
+}
+
+/* Hearts */
+.heart {
+  width: 15px;
+  height: 15px;
+  background: red;
+  position: fixed;
+  top: 100%;
+  transform: rotate(45deg);
+  animation: floatUp 4s linear;
+  z-index: 999;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  width: 15px;
+  height: 15px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -8px; left: 0; }
+.heart::after { left: 8px; top: 0; }
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(45deg); opacity: 1; }
+  to { transform: translateY(-700px) rotate(45deg); opacity: 0; }
+}
+
+/* Finish page typing */
+#finalText {
+  font-size: 2em;
+  color: hotpink;
+  text-align: center;
+  line-height: 1.5;
+}
+#cursor {
+  font-size: 2em;
+  color: hotpink;
+  animation: blink 0.7s infinite;
+}
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+  <h1>💖 Happy Valentine's Day 💖</h1>
+  <div class="img-row">
+    <img src="cat_3.jpg" alt="Cat 3">
+    <img src="cat_4.jpg" alt="Cat 4">
+  </div>
+  <p>hello bebeng</p>
+  <button onclick="goToPage1_1()">Next</button>
+</div>
+
+<!-- PAGE 1.1 -->
+<div class="container hidden" id="page1_1">
+  <div class="img-row">
+    <img src="cat_2.jpg" alt="Cat 2">
+    <img src="cat_5.jpg" alt="Cat 5">
+  </div>
+  <p>
+   Hey, I just wanted to remind you that you’re stronger than you think. 
+   I know things might feel heavy right now, but I believe in you and your ability to get through this. 
+   Even small steps count, and you’re not alone, I’ve got your back. Don’t forget to be kind to yourself today. :>
+  </p>
+  <button onclick="goToPage1_2()">Next</button>
+</div>
+
+<!-- PAGE 1.2 -->
+<div class="container hidden" id="page1_2">
+  <div class="img-row">
+    <img src="catty.jpg" alt="Catty">
+    <img src="cat_6.jpg" alt="Cat 6">
+  </div>
+  <p>
+   remember: even superheroes have bad days. So if today feels like kryptonite, 
+   it’s okay, just know you’re still awesome, and tomorrow is a new adventure!
+  </p>
+  <button onclick="goToPage1_3()">Next</button>
+</div>
+
+<!-- PAGE 1.3 -->
+<div class="container hidden" id="page1_3">
+  <p>pero miss tanakaw e WHHAHHAHAAH</p>
+  <button onclick="goToPage2()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden" id="page2">
+  <div class="img-row">
+    <img src="cat.jpg" alt="Cat">
+    <img src="cat_7.jpg" alt="Cat 7">
+  </div>
+  <p>miss tanakaw bala, feel mo man?</p>
+  <input type="text" placeholder="Type your answer">
+  <br>
+  <button onclick="goToPage3()">Submit</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container hidden" id="page3">
+  <div class="img-row">
+    <img src="cat_1.jpg" alt="Cat 1">
+    <img src="cat_8.jpg" alt="Cat 8">
+  </div>
+  <p id="page3Text"></p>
+  <button onclick="finishPage()">Sure</button>
+  <button onclick="finishPage()">Sige</button>
+  <button id="trickBtn">hmmmmmm</button>
+</div>
+
+<!-- FINISH -->
+<div class="container hidden" id="finish">
+  <h2 id="finalText"></h2><span id="cursor">|</span>
+</div>
+
+<script>
+const music = document.getElementById('bgMusic');
+music.volume = 0.9;
+
+const page1 = document.getElementById('page1');
+const page1_1 = document.getElementById('page1_1');
+const page1_2 = document.getElementById('page1_2');
+const page1_3 = document.getElementById('page1_3');
+const page2 = document.getElementById('page2');
+const page3 = document.getElementById('page3');
+const finish = document.getElementById('finish');
+const trickBtn = document.getElementById('trickBtn');
+
+/* Navigation */
+function goToPage1_1() {
+  music.play();
+  page1.classList.add('hidden');
+  page1_1.classList.remove('hidden');
+}
+
+function goToPage1_2() {
+  page1_1.classList.add('hidden');
+  page1_2.classList.remove('hidden');
+}
+
+function goToPage1_3() {
+  page1_2.classList.add('hidden');
+  page1_3.classList.remove('hidden');
+}
+
+function goToPage2() {
+  page1_3.classList.add('hidden');
+  page2.classList.remove('hidden');
+}
+
+/* Page 3 animation */
+function typePage3Text(callback) {
+  const text = "dali lang, wait💕\n\nYou make me really happy whenever we’re together.\nWill you be my Valentine? 🌹\n\nbwhahahhaha(message me para sa reply mo)";
+  const page3Text = document.getElementById("page3Text");
+  page3Text.innerHTML = "";
+  let i = 0;
+  const speed = 50;
+
+  function typeWriter() {
+    if (i < text.length) {
+      if (text.charAt(i) === "\n") {
+        page3Text.innerHTML += "<br>";
+      } else {
+        page3Text.innerHTML += text.charAt(i);
+      }
+      i++;
+      setTimeout(typeWriter, speed);
+    } else if (callback) {
+      callback();
+    }
+  }
+  typeWriter();
+}
+
+function goToPage3() {
+  page2.classList.add('hidden');
+  page3.classList.remove('hidden');
+  typePage3Text();
+}
+
+/* Trick button */
+trickBtn.addEventListener('mouseenter', () => {
+  const containerWidth = page3.clientWidth;
+  const containerHeight = page3.clientHeight;
+
+  const btnWidth = trickBtn.offsetWidth;
+  const btnHeight = trickBtn.offsetHeight;
+
+  const x = Math.random() * (containerWidth - btnWidth);
+  const y = Math.random() * (containerHeight - btnHeight);
+
+  trickBtn.style.left = x + 'px';
+  trickBtn.style.top = y + 'px';
+});
+
+/* Hearts */
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+setInterval(createHeart, 350);
+
+/* Finish page typing effect */
+function typeFinishText() {
+  const text = "🎉 YAYYYYY 🎉\n❤️ see u po❤️";
+  const finalText = document.getElementById("finalText");
+  const cursor = document.getElementById("cursor");
+  let i = 0;
+  const speed = 100;
+
+  function typeWriter() {
+    if (i < text.length) {
+      if(text.charAt(i) === "\n"){
+        finalText.innerHTML += "<br>";
+      } else {
+        finalText.innerHTML += text.charAt(i);
+      }
+      i++;
+      setTimeout(typeWriter, speed);
+    } else {
+      cursor.style.display = 'none';
+    }
+  }
+  typeWriter();
+}
+
+/* Show finish page */
+function finishPage() {
+  page3.classList.add('hidden');
+  finish.classList.remove('hidden');
+  typeFinishText();
+}
+</script>
+
+</body>
+</html>
